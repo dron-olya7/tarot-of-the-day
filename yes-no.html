@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/spread.css" />
+  <link rel="stylesheet" href="css/media.css" />
+  <title>Да / Нет — Шёпот карт</title>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>Да / Нет</h1>
+    <p class="spread-subtitle">Задайте вопрос и получите быстрый ответ</p>
+
+    <div class="controls" id="controls">
+      <input type="text" id="questionInput" class="question-input" placeholder="Ваш вопрос (необязательно)" maxlength="120" />
+      <button id="drawButton">Спросить</button>
+    </div>
+
+    <div class="hidden" id="yesNoResult">
+      <div class="yesno-answer" id="yesNoAnswer"></div>
+
+      <div class="taro">
+        <div class="taro-img" id="yesNoCard"></div>
+        <div class="taro-desc" id="yesNoDesc"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script type="module" src="js/yes-no.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/spread.css" />
+  <link rel="stylesheet" href="css/wheel.css" />
+  <link rel="stylesheet" href="css/media.css" />
+  <title>Колесо года — Таро Рандомайзер</title>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>Колесо года</h1>
+    <p class="spread-subtitle">12 карт - прогноз по месяцам</p>
+
+    <div class="controls" id="controls">
+      <button id="drawButton">Вытянуть колесо года</button>
+    </div>
+
+    <div class="hidden" id="wheelResult">
+      <div class="wheel-grid" id="wheelGrid"></div>
+    </div>
+  </div>
+
+  <!-- Модалка -->
+  <div class="modal hidden" id="wheelModal">
+    <div class="modal-overlay" id="wheelModalOverlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="wheelModalClose">×</button>
+      <div class="modal-body" id="wheelModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script type="module" src="js/wheel-of-year.js"></script>
+</body>
+</html>

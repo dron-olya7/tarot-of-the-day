@@ -1,39 +1,62 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/media.css" />
-    <title>Таро Рандомайзер</title>
-  </head>
-  <body>
-    <div class="container">
-      <h1>Карта Таро дня</h1>
 
-      <div class="controls" id="controls">
-        <button id="drawButton">Вытянуть карту дня</button>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/media.css" />
+  <title>Шёпот карт</title>
+</head>
 
-      <div class="hidden" id="taroReading">
-        <div class="taroReading">
-          <div class="taro">
-            <div class="taro-img" id="taroImages">
-              <!-- Картинки будут добавляться здесь -->
-            </div>
+<body>
+  <canvas id="stars"></canvas>
 
-            <div class="taro-desc" id="taroDescription">
-              <!-- Описание будет добавляться здесь -->
-            </div>
-          </div>
-          <div class="message">Карта дня выбрана! Примите её мудрость.</div>
-        </div>
-      </div>
+  <div class="container home">
+    <div class="title">
+      <h1>Шёпот карт</h1>
+      <p class="subtitle">Прислушайся к нему</p>
     </div>
 
-    <script src="js/script.js"></script>
-  </body>
+    <p class="subtitle">Выберите, что хотите узнать сегодня</p>
+
+
+    <nav class="menu">
+      <a href="card-of-day.html" class="menu-card">
+        <span class="menu-icon">🌙</span>
+        <span class="menu-title">Карта дня</span>
+        <span class="menu-desc">Одна карта - послание на&nbsp;сегодня</span>
+      </a>
+
+      <a href="three-cards.html" class="menu-card">
+        <span class="menu-icon">🔮</span>
+        <span class="menu-title">Три карты</span>
+        <span class="menu-desc">Прошлое · Настоящее · Будущее</span>
+      </a>
+
+      <a href="wheel-of-year.html" class="menu-card">
+        <span class="menu-icon">🎡</span>
+        <span class="menu-title">Колесо года</span>
+        <span class="menu-desc">12 карт - прогноз по месяцам</span>
+      </a>
+
+      <a href="yes-no.html" class="menu-card">
+        <span class="menu-icon">⚖️</span>
+        <span class="menu-title">Да / Нет</span>
+        <span class="menu-desc">Быстрый ответ на вопрос</span>
+      </a>
+
+      <a href="gallery.html" class="menu-card">
+        <span class="menu-icon">🃏</span>
+        <span class="menu-title">Галерея колоды</span>
+        <span class="menu-desc">Все 78 карт и их значения</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/particles.js"></script>
+</body>
+
 </html>
-
-

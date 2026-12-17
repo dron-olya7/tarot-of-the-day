@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/media.css" />
+  <title>Карта дня — Таро Рандомайзер</title>
+</head>
+
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>Карта Таро дня</h1>
+
+    <div class="controls" id="controls">
+      <button id="drawButton">Вытянуть карту дня</button>
+    </div>
+
+    <div class="hidden" id="taroReading">
+      <div class="taroReading">
+        <div class="taro">
+          <div class="taro-img" id="taroImages"></div>
+          <div class="taro-desc" id="taroDescription"></div>
+        </div>
+        <div class="message">Карта дня выбрана! Примите её мудрость.</div>
+
+        <div class="share-actions" id="shareActions">
+          <button id="shareButton" class="secondary-btn">Поделиться
+            <svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M236.24 107.761L156.24 27.7606C155.401 26.9225 154.332 26.3519 153.169 26.1209C152.006 25.8898 150.8 26.0086 149.704 26.4623C148.609 26.916 147.672 27.6842 147.013 28.6699C146.353 29.6556 146.001 30.8147 146 32.0006V74.2006C91.5199 77.7906 25.6099 129.201 18.0699 194.861C17.825 196.951 18.2461 199.066 19.2733 200.904C20.3005 202.741 21.8814 204.207 23.7907 205.094C25.7 205.98 27.8404 206.242 29.9069 205.841C31.9734 205.44 33.8607 204.397 35.2999 202.861C46.5599 190.851 86.9999 152.601 146 150.131V192.001C146.001 193.186 146.353 194.346 147.013 195.331C147.672 196.317 148.609 197.085 149.704 197.539C150.8 197.993 152.006 198.111 153.169 197.88C154.332 197.649 155.401 197.079 156.24 196.241L236.24 116.241C237.363 115.116 237.995 113.591 237.995 112.001C237.995 110.411 237.363 108.886 236.24 107.761ZM158 177.521V144.001C158 142.409 157.368 140.883 156.243 139.758C155.117 138.633 153.591 138.001 152 138.001C124.27 138.001 97.2399 145.251 71.6799 159.551C56.7821 167.919 43.0593 178.226 30.8699 190.201C35.5699 163.641 51.0299 138.201 74.8699 117.931C98.4699 97.9406 127.29 86.0006 152 86.0006C153.591 86.0006 155.117 85.3684 156.243 84.2432C157.368 83.118 158 81.5919 158 80.0006V46.4906L223.51 112.001L158 177.521Z"
+                fill="black" />
+            </svg>
+          </button>
+          <button id="downloadButton" class="secondary-btn">Скачать
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12.998 13.1764L16.2428 9.93169C16.6334 9.54117 17.2666 9.54117 17.6571 9.93169C18.0476 10.3222 18.0476 10.9554 17.6571 11.3459L12 17.0028L6.34291 11.3459C5.95237 10.9554 5.95237 10.3222 6.34291 9.93169C6.73345 9.54117 7.36664 9.54117 7.75718 9.93169L10.998 13.1724V3.97592C10.998 3.46498 11.4457 3.05078 11.998 3.05078C12.5503 3.05078 12.998 3.46498 12.998 3.97592V13.1764ZM6 19.0008H18C18.5523 19.0008 19 19.4485 19 20.0008C19 20.5531 18.5523 21.0008 18 21.0008H6C5.44772 21.0008 5 20.5531 5 20.0008C5 19.4485 5.44772 19.0008 6 19.0008Z"
+                fill-rule="evenodd" clip-rule="evenodd" fill="black" />
+            </svg>
+
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script type="module" src="js/card-of-day.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/spread.css" />
+  <link rel="stylesheet" href="css/media.css" />
+  <title>Три карты — Шёпот карт</title>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>Три карты</h1>
+    <p class="spread-subtitle">Прошлое · Настоящее · Будущее</p>
+
+    <div class="controls" id="controls">
+      <button id="drawButton">Вытянуть расклад</button>
+    </div>
+
+    <div class="hidden" id="spreadResult">
+      <div class="spread-cards" id="spreadCards"></div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script type="module" src="js/three-cards.js"></script>
+</body>
+</html>

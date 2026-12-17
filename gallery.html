@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-96x96.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/media.css" />
+  <title>Галерея колоды — Таро Рандомайзер</title>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>Галерея колоды</h1>
+
+    <div class="gallery-filters" id="filters">
+      <button class="filter-btn active" data-filter="all">Все (78)</button>
+      <button class="filter-btn" data-filter="major">Старшие</button>
+      <button class="filter-btn" data-filter="wands">Жезлы</button>
+      <button class="filter-btn" data-filter="cups">Кубки</button>
+      <button class="filter-btn" data-filter="swords">Мечи</button>
+      <button class="filter-btn" data-filter="pentacles">Пентакли</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <!-- Модалка -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script type="module" src="js/gallery.js"></script>
+</body>
+</html>
