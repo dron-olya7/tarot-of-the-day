@@ -1,0 +1,236 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.spread-subtitle {
+  color: #c0c0c0;
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spread-cards {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  margin: 30px 0 40px;
+}
+
+.spread-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 380px;
+}
+
+.slot-label {
+  color: #ffd700;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Описания под раскладом */
+.spread-descriptions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px 0 40px;
+}
+
+.spread-desc-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #16213e;
+  border: 1px solid #2a3a5c;
+  border-radius: 20px;
+  padding: 25px 20px;
+  align-items: center;
+  text-align: center;
+  height: 230px;
+  margin-top: 10px;
+}
+
+.spread-desc-item .card-name {
+  font-size: 18px;
+}
+
+.spread-desc-item .card-position {
+  font-size: 13px;
+}
+
+.spread-desc-item p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ===== ДА / НЕТ ===== */
+.question-input {
+  display: block;
+  width: 360px; /* как у кнопки */
+  padding: 14px 20px;
+  margin: 0 0 15px 0; /* убрали боковые margin */
+  border-radius: 25px;
+  border: 1px solid #2a3a5c;
+  background: #16213e;
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box; /* чтобы padding не увеличивал ширину */
+}
+
+.controls button {
+  width: 360px;
+  box-sizing: border-box;
+  margin: 0; /* убрали margin: 10px из style.css */
+}
+
+.question-input::placeholder {
+  color: #8a8a9a;
+}
+
+.question-input:focus {
+  border-color: #65308d;
+}
+
+.yesno-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.yesno-question {
+  color: #c0c0c0;
+  font-size: 18px;
+  font-style: italic;
+  text-align: center;
+}
+
+.yesno-big {
+  font-family: "Majestic", serif;
+  font-size: 80px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-align: center;
+  animation: popIn 0.6s ease;
+}
+
+.yesno-big.yes {
+  color: #4ade80;
+  text-shadow: 0 0 30px rgba(74, 222, 128, 0.6);
+}
+
+.yesno-big.no {
+  color: #f87171;
+  text-shadow: 0 0 30px rgba(248, 113, 113, 0.6);
+}
+
+.yesno-card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 460px;
+  margin: 10px 0 0;
+}
+
+.yesno-desc {
+  width: 100%;
+  max-width: 675px;
+  margin: 0 auto 40px;
+}
+
+.yesno-desc-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #16213e;
+  border: 1px solid #2a3a5c;
+  border-radius: 20px;
+  padding: 30px 25px;
+  align-items: center;
+  text-align: center;
+}
+
+.yesno-desc-inner .card-name {
+  font-size: 24px;
+}
+
+.yesno-desc-inner p {
+  font-size: 18px;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== КНОПКИ ШЕРИНГА ===== */
+.share-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0 40px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.6s forwards;
+}
+
+.share-actions button {
+  background: #16213e;
+  border: 1px solid #65308d;
+  color: #ffd700;
+  font-style: normal;
+  font-size: 16px;
+  padding: 12px 22px;
+}
+
+.share-actions button:hover {
+  background: #65308d;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.share-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+#yesNoResult {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+#yesNoResult .taro {
+  margin: 0 auto;
+}
