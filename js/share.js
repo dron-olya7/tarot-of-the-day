@@ -3,6 +3,7 @@
 /**
  * Рисует «Карту дня» в стиле постера:
  * фон + звёзды + заголовок + веер из 3 карт + плашка с текстом.
+ * Высота плашки подстраивается под длину описания.
  * @param {Object} card — объект карты (name, image, isReversed, upright, reversed_description, ...)
  * @returns {Promise<Blob>}
  */
@@ -61,7 +62,34 @@ export async function generateShareImage(card) {
   const panelX = 85;
   const panelY = cardTopY + cardH - 55; // 645
   const panelW = W - panelX * 2;
-  const panelH = 360;
+
+  // --- Текст заранее (чтобы посчитать высоту плашки) ---
+  const reversed = !!card.isReversed;
+  const nameText = `${card.name} (${reversed ? "Перевёрнутая" : "Прямая"})`;
+  const meaning = reversed ? card.reversed : card.upright;
+  const description = reversed
+    ? card.reversed_description
+    : card.upright_description;
+
+  // Параметры описания
+  const descStartY = panelY + 238;
+  const descLineH = 41;
+  const descMaxLines = 5;
+  const descMaxWidth = panelW - 110;
+
+  // Измеряем, сколько строк займёт описание
+  ctx.font = "29px 'San-Francisco', 'Segoe UI', sans-serif";
+  const descEndY = measureWrapEnd(
+    ctx,
+    description,
+    descMaxWidth,
+    descStartY,
+    descLineH,
+    descMaxLines
+  );
+
+  // Высота плашки: минимум 360, иначе по тексту + 40px запаса
+  const panelH = Math.max(360, descEndY - panelY + 40);
 
   // =========================================================
   // 1) БОКОВЫЕ КАРТЫ — первыми (уйдут под плашку)
@@ -74,7 +102,7 @@ export async function generateShareImage(card) {
   // =========================================================
   ctx.save();
   roundRect(ctx, panelX, panelY, panelW, panelH, 34);
-  ctx.fillStyle = "#121e42"; // непрозрачный цвет
+  ctx.fillStyle = "#121e42";
   ctx.fill();
   ctx.strokeStyle = "rgba(255, 215, 0, 0.12)";
   ctx.lineWidth = 2;
@@ -91,34 +119,36 @@ export async function generateShareImage(card) {
     cardTopY,
     cardW,
     cardH,
-    !!card.isReversed
+    reversed
   );
 
   // =========================================================
   // 4) ТЕКСТ — поверх плашки
   // =========================================================
-  const reversed = !!card.isReversed;
+  ctx.textAlign = "center";
 
   // Название
-  ctx.textAlign = "center";
   ctx.fillStyle = "#ffd700";
   ctx.font = "bold 44px 'San-Francisco', 'Segoe UI', sans-serif";
-  const nameText = `${card.name} (${reversed ? "Перевёрнутая" : "Прямая"})`;
   ctx.fillText(nameText, W / 2, panelY + 130);
 
   // Значение
-  const meaning = reversed ? card.reversed : card.upright;
   ctx.fillStyle = "#a9b6cc";
   ctx.font = "29px 'San-Francisco', 'Segoe UI', sans-serif";
   ctx.fillText(meaning, W / 2, panelY + 182);
 
   // Описание
-  const description = reversed
-    ? card.reversed_description
-    : card.upright_description;
   ctx.fillStyle = "#ffffff";
   ctx.font = "29px 'San-Francisco', 'Segoe UI', sans-serif";
-  wrapText(ctx, description, W / 2, panelY + 238, panelW - 110, 41, 4);
+  wrapText(
+    ctx,
+    description,
+    W / 2,
+    descStartY,
+    descMaxWidth,
+    descLineH,
+    descMaxLines
+  );
 
   // --- Брендинг ---
   ctx.fillStyle = "rgba(150, 110, 220, 0.9)";
@@ -210,6 +240,9 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+/**
+ * Рисует текст с переносом строк. Возвращает последнюю Y-координату.
+ */
 function wrapText(ctx, text, centerX, startY, maxWidth, lineHeight, maxLines) {
   const words = String(text || "").split(" ");
   let line = "";
@@ -224,7 +257,7 @@ function wrapText(ctx, text, centerX, startY, maxWidth, lineHeight, maxLines) {
         line = line.trim();
         if (line.length > 3) line = line.slice(0, -3) + "…";
         ctx.fillText(line, centerX, y);
-        return;
+        return y;
       }
       ctx.fillText(line.trim(), centerX, y);
       line = words[i] + " ";
@@ -235,6 +268,33 @@ function wrapText(ctx, text, centerX, startY, maxWidth, lineHeight, maxLines) {
     }
   }
   ctx.fillText(line.trim(), centerX, y);
+  return y;
+}
+
+/**
+ * Считает, на какой Y закончится текст (без отрисовки).
+ */
+function measureWrapEnd(ctx, text, maxWidth, startY, lineHeight, maxLines) {
+  const words = String(text || "").split(" ");
+  let line = "";
+  let y = startY;
+  let lines = 0;
+
+  for (let i = 0; i < words.length; i++) {
+    const testLine = line + words[i] + " ";
+    const metrics = ctx.measureText(testLine);
+    if (metrics.width > maxWidth && i > 0) {
+      if (lines >= maxLines - 1) {
+        return y;
+      }
+      line = words[i] + " ";
+      y += lineHeight;
+      lines++;
+    } else {
+      line = testLine;
+    }
+  }
+  return y;
 }
 
 /**
