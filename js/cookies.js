@@ -11,5 +11,23 @@ export function getCookie(name) {
 }
 
 export function todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+// cookie до локальной полуночи следующего дня
+export function setCookieUntilMidnight(name, value) {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+  document.cookie = `${name}=${encodeURIComponent(value)};expires=${next.toUTCString()};path=/`;
+}
+
+// cookie до 1 января следующего года (для колеса)
+export function setCookieUntilNewYear(name, value) {
+  const now = new Date();
+  const next = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+  document.cookie = `${name}=${encodeURIComponent(value)};expires=${next.toUTCString()};path=/`;
 }

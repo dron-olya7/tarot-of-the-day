@@ -1,5 +1,5 @@
-// js/three-cards.js
-import { loadTarotDeck, drawRandomCards } from "./deck.js";
+import { loadTarotDeck, drawRandomCards, tarotDeck } from "./deck.js";
+import { getCookie, todayStr, setCookieUntilMidnight } from "./cookies.js";
 import { createFlipCard, cardDescriptionHTML } from "./card-ui.js";
 import { saveSeenCards } from "./seen.js";
 
@@ -16,6 +16,8 @@ function renderSpread(cards) {
   const result = document.getElementById("spreadResult");
   const cardsEl = document.getElementById("spreadCards");
 
+  if (!controls || !result || !cardsEl) return;
+
   controls.classList.add("hidden");
   result.classList.remove("hidden");
   cardsEl.innerHTML = "";
@@ -23,7 +25,6 @@ function renderSpread(cards) {
   cards.forEach((card, i) => {
     const pos = POSITIONS[i];
 
-    // Слот: подпись + карта + описание — всё вместе
     const slot = document.createElement("div");
     slot.className = "spread-slot";
 
@@ -37,7 +38,6 @@ function renderSpread(cards) {
     });
     slot.appendChild(flip);
 
-    // Описание — в том же слоте, под картой
     const desc = document.createElement("div");
     desc.className = "spread-desc-item";
     desc.innerHTML = cardDescriptionHTML(card);
@@ -58,8 +58,52 @@ function renderSpread(cards) {
   });
 }
 
-function drawSpread() {
-  const cards = drawRandomCards(3);
+function drawSpread(forceShow = false) {
+  const lastSpreadDate = getCookie("lastSpreadDate");
+  const savedSpread = getCookie("savedSpread");
+  const today = todayStr();
+
+  let cards;
+
+  if (lastSpreadDate === today && savedSpread) {
+    let saved;
+    try {
+      saved = JSON.parse(savedSpread);
+    } catch {
+      saved = null;
+    }
+
+    if (Array.isArray(saved)) {
+      cards = saved
+        .map((item) => {
+          const card = tarotDeck.find((c) => c.name === item.name);
+          return card ? { ...card, isReversed: !!item.isReversed } : null;
+        })
+        .filter(Boolean);
+    }
+
+    if (!cards || cards.length !== 3) {
+      console.error("Ошибка загрузки сохранённого расклада 😔");
+      cards = drawRandomCards(3);
+      setCookieUntilMidnight("lastSpreadDate", today);
+      setCookieUntilMidnight(
+        "savedSpread",
+        JSON.stringify(
+          cards.map((c) => ({ name: c.name, isReversed: !!c.isReversed }))
+        )
+      );
+    }
+  } else {
+    cards = drawRandomCards(3);
+    setCookieUntilMidnight("lastSpreadDate", today);
+    setCookieUntilMidnight(
+      "savedSpread",
+      JSON.stringify(
+        cards.map((c) => ({ name: c.name, isReversed: !!c.isReversed }))
+      )
+    );
+  }
+
   renderSpread(cards);
 }
 
@@ -67,19 +111,26 @@ document.addEventListener("DOMContentLoaded", async () => {
   const controls = document.getElementById("controls");
   const result = document.getElementById("spreadResult");
 
-  controls.classList.add("hidden");
-  result.classList.add("hidden");
+  if (controls) controls.classList.add("hidden");
+  if (result) result.classList.add("hidden");
 
   await loadTarotDeck();
 
   const drawButton = document.getElementById("drawButton");
   if (drawButton) {
     drawButton.addEventListener("click", () => {
-      controls.classList.remove("hidden");
+      if (controls) controls.classList.add("hidden");
       drawSpread();
-      controls.classList.add("hidden");
     });
   }
 
-  controls.classList.remove("hidden");
+  const lastSpreadDate = getCookie("lastSpreadDate");
+  const savedSpread = getCookie("savedSpread");
+  const today = todayStr();
+
+  if (lastSpreadDate === today && savedSpread) {
+    drawSpread(true);
+  } else {
+    if (controls) controls.classList.remove("hidden");
+  }
 });

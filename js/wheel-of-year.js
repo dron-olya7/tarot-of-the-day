@@ -1,6 +1,6 @@
 // js/wheel-of-year.js
 import { loadTarotDeck, drawRandomCards } from "./deck.js";
-import { setCookie, getCookie, todayStr } from "./cookies.js";
+import { getCookie, todayStr, setCookieUntilNewYear } from "./cookies.js";
 import { createFlipCard, cardDescriptionHTML } from "./card-ui.js";
 import { saveSeenCards } from "./seen.js";
 
@@ -14,20 +14,23 @@ let revealed = [];
 
 function saveWheel() {
   const today = todayStr();
-  setCookie("wheelDate", today, 1);
-  setCookie(
+  setCookieUntilNewYear("wheelDate", today);
+  setCookieUntilNewYear(
     "wheelCards",
     JSON.stringify(
       wheelCards.map((c) => ({ name: c.name, isReversed: c.isReversed }))
-    ),
-    1
+    )
   );
 }
 
 function loadWheelFromCookie() {
   const savedDate = getCookie("wheelDate");
   const savedCards = getCookie("wheelCards");
-  if (savedDate !== todayStr() || !savedCards) return null;
+  if (!savedDate || !savedCards) return null;
+
+  const savedYear = savedDate.slice(0, 4);
+  const currentYear = String(new Date().getFullYear());
+  if (savedYear !== currentYear) return null; // год сменился → новое колесо
 
   try {
     const parsed = JSON.parse(savedCards);
@@ -51,7 +54,6 @@ function renderWheel() {
 
   if (!controls || !result || !grid) return;
 
-  // Скрываем кнопку — карты уже показаны
   controls.classList.add("hidden");
   result.classList.remove("hidden");
   grid.innerHTML = "";

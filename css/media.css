@@ -5,6 +5,9 @@
   .taro-desc {
     width: 610px;
   }
+  .menu {
+    margin-bottom: 25px;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -33,6 +36,7 @@
   }
   .modal-info h2 {
     text-align: center;
+    font-size: 22px;
   }
   .modal-card img {
     width: 180px;
@@ -132,6 +136,18 @@
   }
   .taro-desc {
     margin-bottom: 30px;
+  }
+  .modal-more-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .spread-desc-item {
+    height: 100%;
+  }
+  .modal-close {
+    top: 0px;
+    right: 5px;
   }
 }
 

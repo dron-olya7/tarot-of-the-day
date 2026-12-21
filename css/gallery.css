@@ -267,7 +267,7 @@
     transform 0.2s ease;
 }
 
-.modal-more-btn:hover {
+.modal-more-btn .modal-more-btn:hover {
   background: #7a3da3;
   transform: scale(1.05);
 }

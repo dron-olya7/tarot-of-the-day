@@ -1,6 +1,6 @@
 // js/card-of-day.js
 import { loadTarotDeck, tarotDeck } from "./deck.js";
-import { setCookie, getCookie, todayStr } from "./cookies.js";
+import { getCookie, todayStr, setCookieUntilMidnight } from "./cookies.js";
 import { createFlipCard, cardDescriptionHTML } from "./card-ui.js";
 import { generateShareImage, downloadBlob, shareCardImage } from "./share.js";
 import { saveSeenCard } from "./seen.js";
@@ -9,6 +9,7 @@ let mainCard = null;
 let reversed = false;
 let shareBlob = null;
 
+// 1) В drawCard() — нормализуем boolean и сбрасываем кэш картинки
 function drawCard(forceShow = false) {
   if (tarotDeck.length === 0) return;
 
@@ -19,7 +20,7 @@ function drawCard(forceShow = false) {
   if (lastDrawDate === today && savedCardData) {
     const saved = JSON.parse(savedCardData);
     mainCard = tarotDeck.find((card) => card.name === saved.name);
-    reversed = saved.reversed;
+    reversed = saved.reversed === true;
 
     if (!mainCard) {
       console.error("Ошибка загрузки сохранённой карты 😔");
@@ -30,10 +31,14 @@ function drawCard(forceShow = false) {
     reversed = Math.random() > 0.5;
     mainCard = tarotDeck[randomIndex];
 
-    setCookie("lastDrawDate", today, 1);
-    setCookie("savedCard", JSON.stringify({ name: mainCard.name, reversed }), 1);
+    setCookieUntilMidnight("lastDrawDate", today);
+    setCookieUntilMidnight(
+      "savedCard",
+      JSON.stringify({ name: mainCard.name, reversed }),
+    );
   }
 
+  shareBlob = null;
   renderCard(forceShow);
 }
 
@@ -51,7 +56,7 @@ function renderCard(instant = false) {
   taroImages.innerHTML = "";
   taroDescription.innerHTML = "";
 
-  const cardWithState = { ...mainCard, reversed };
+  const cardWithState = { ...mainCard, isReversed: reversed };
   saveSeenCard(cardWithState.name);
 
   // Левая — рубашка, класс card-wrapper card-1
@@ -76,9 +81,12 @@ function renderCard(instant = false) {
   // Описание
   const desc = document.createElement("div");
   desc.innerHTML = cardDescriptionHTML(cardWithState);
-  setTimeout(() => {
-    taroDescription.appendChild(desc);
-  }, instant ? 0 : 1100);
+  setTimeout(
+    () => {
+      taroDescription.appendChild(desc);
+    },
+    instant ? 0 : 1100,
+  );
 }
 
 /**
@@ -104,7 +112,7 @@ function buildSideCard(sideClass) {
 // --- Шеринг ---
 async function ensureShareBlob() {
   if (shareBlob) return shareBlob;
-  const cardWithState = { ...mainCard, reversed };
+  const cardWithState = { ...mainCard, isReversed: reversed };
   shareBlob = await generateShareImage(cardWithState);
   return shareBlob;
 }
@@ -117,7 +125,7 @@ async function onShareClick() {
 
   try {
     const blob = await ensureShareBlob();
-    const cardWithState = { ...mainCard, reversed };
+    const cardWithState = { ...mainCard, isReversed: reversed };
     await shareCardImage(blob, cardWithState);
   } catch (err) {
     console.error("Ошибка шеринга:", err);
