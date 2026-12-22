@@ -59,6 +59,8 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
 }
 
 button {
@@ -66,7 +68,7 @@ button {
   color: white;
   border: none;
   padding: 15px 30px;
-  margin: 10px;
+  /* margin: 10px; */
   border-radius: 25px;
   cursor: pointer;
   font-size: 18px;
@@ -249,7 +251,7 @@ p {
   text-align: center;
   opacity: 0;
   animation: fadeIn 0.8s ease 1.2s forwards;
-  margin-bottom: 10px;
+  margin-bottom: 30px;
 }
 
 .taroReading {
